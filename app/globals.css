@@ -5,7 +5,7 @@
   --paper: #f4f6f9;
   --crimson: #a51c30;
   --gold: #c9a227;
-  --slate: #475569;
+  --slate: #334155;
   --mist: #e8ecf2;
   --background: var(--paper);
   --foreground: var(--ink);
@@ -20,23 +20,23 @@
   --color-gold: var(--gold);
   --color-slate: var(--slate);
   --color-mist: var(--mist);
-  --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
-  --font-mono: var(--font-mono);
+  --font-sans: var(--font-family-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-family-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-family-mono), ui-monospace, "Cascadia Code", monospace;
 }
 
 .font-serif {
-  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-family: var(--font-family-serif), Georgia, "Times New Roman", serif;
 }
 
 .font-mono {
-  font-family: var(--font-mono), ui-monospace, "Cascadia Code", monospace;
+  font-family: var(--font-family-mono), ui-monospace, "Cascadia Code", monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-family-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -50,25 +50,27 @@ html {
   }
 }
 
-/* Scroll reveal */
+/* Scroll reveal — keep content visible; animate only when supported */
 .reveal {
-  opacity: 0;
-  transform: translateY(1.25rem);
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.is-visible {
+    animation: reveal-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(1rem);
+  }
+
+  to {
     opacity: 1;
-    transform: none;
-    transition: none;
+    transform: translateY(0);
   }
 }
 
