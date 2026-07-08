@@ -5,19 +5,19 @@ import { resolveLocale } from "@/lib/i18n";
 import "./globals.css";
 
 const ibmPlexSans = IBM_Plex_Sans({
-  variable: "--font-sans",
+  variable: "--font-family-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
 
 const newsreader = Newsreader({
-  variable: "--font-serif",
+  variable: "--font-family-serif",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-mono",
+  variable: "--font-family-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
 });
