@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { Outfit, Syne } from "next/font/google";
+import { headers } from "next/headers";
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { resolveLocale } from "@/lib/i18n";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const sourceSans = Source_Sans_3({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const syne = Syne({
-  variable: "--font-syne",
+const sourceSerif = Source_Serif_4({
+  variable: "--font-serif",
   subsets: ["latin"],
 });
 
@@ -18,9 +20,6 @@ const siteUrl =
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
-  title: "Cursor Workshop Quito",
-  description:
-    "Taller práctico en Quito: aprende Cursor, crea y publica tu landing page. Presentado por Cursor Community.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -30,17 +29,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const headersList = await headers();
+  const locale = resolveLocale(headersList.get("x-locale"));
+
   return (
     <html
-      lang="es"
-      className={`${outfit.variable} ${syne.variable} h-full antialiased`}
+      lang={locale}
+      className={`${sourceSans.variable} ${sourceSerif.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+      <body className="flex min-h-full flex-col bg-[#faf8f5] font-sans text-stone-900">
+        {children}
+      </body>
     </html>
   );
 }
