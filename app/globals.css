@@ -1,19 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf8f5;
-  --foreground: #1c1917;
+  --ink: #13161c;
+  --paper: #f4f6f9;
+  --crimson: #a51c30;
+  --gold: #c9a227;
+  --slate: #475569;
+  --mist: #e8ecf2;
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-crimson: var(--crimson);
+  --color-gold: var(--gold);
+  --color-slate: var(--slate);
+  --color-mist: var(--mist);
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
 }
 
 .font-serif {
   font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, "Cascadia Code", monospace;
 }
 
 body {
@@ -24,10 +41,60 @@ body {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Hover affordances — gated for fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  .link-hover {
+    transition: color 0.2s ease-out;
+  }
+
+  .link-hover:hover {
+    color: var(--crimson);
+  }
+
+  .btn-primary {
+    transition:
+      background-color 0.2s ease-out,
+      transform 0.2s ease-out;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    transition:
+      border-color 0.2s ease-out,
+      background-color 0.2s ease-out;
   }
 }

@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
 import { resolveLocale } from "@/lib/i18n";
 import "./globals.css";
 
-const sourceSans = Source_Sans_3({
+const ibmPlexSans = IBM_Plex_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
-const sourceSerif = Source_Serif_4({
+const newsreader = Newsreader({
   variable: "--font-serif",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 const siteUrl =
@@ -40,9 +48,9 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${sourceSans.variable} ${sourceSerif.variable} h-full antialiased`}
+      className={`${ibmPlexSans.variable} ${newsreader.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#faf8f5] font-sans text-stone-900">
+      <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         {children}
       </body>
     </html>

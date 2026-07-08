@@ -11,16 +11,16 @@ export function LanguageSwitch({ locale }: LanguageSwitchProps) {
 
   return (
     <nav aria-label={t.language.label}>
-      <div className="inline-flex rounded-full border border-stone-300/80 bg-white/80 p-0.5 shadow-sm backdrop-blur-sm">
+      <div className="inline-flex rounded-md border border-mist bg-paper p-0.5">
         <Link
           href={localeHref("en")}
           hrefLang="en"
           aria-current={locale === "en" ? "true" : undefined}
           className={[
-            "rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
+            "rounded px-3 py-1.5 text-sm font-medium transition-colors",
             locale === "en"
-              ? "bg-stone-900 text-white"
-              : "text-stone-600 hover:text-stone-900",
+              ? "bg-ink text-paper"
+              : "text-slate hover:text-ink",
           ].join(" ")}
         >
           <span aria-hidden>🇺🇸</span> {t.language.en}
@@ -30,10 +30,10 @@ export function LanguageSwitch({ locale }: LanguageSwitchProps) {
           hrefLang="es"
           aria-current={locale === "es" ? "true" : undefined}
           className={[
-            "rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
+            "rounded px-3 py-1.5 text-sm font-medium transition-colors",
             locale === "es"
-              ? "bg-stone-900 text-white"
-              : "text-stone-600 hover:text-stone-900",
+              ? "bg-ink text-paper"
+              : "text-slate hover:text-ink",
           ].join(" ")}
         >
           <span aria-hidden>🇪🇸</span> {t.language.es}
